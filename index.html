@@ -5186,6 +5186,18 @@ async function exportTopicData() {
               }
             }
 
+            // =====================================
+            // ロールバック検証専用
+            // 題材追加後に意図的に処理を中止
+            // =====================================
+            if (data.topics.length > 0) {
+              failure = new Error(
+                "ロールバック検証：意図的に保存を中止しました。"
+              );
+              tx.abort();
+              return;
+            }
+
             // 週・題材対応を追加
             for (const item of data.weekTopics) {
 
